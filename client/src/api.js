@@ -1,3 +1,4 @@
+import { getToken, setToken } from './auth.js';
 const B = import.meta.env.VITE_API_URL || '';
 export const USER = 'demo-user'; // demo only: there is no login in this version, so settings are shared
 export const SESSION = (() => {
@@ -13,7 +14,9 @@ export const SESSION = (() => {
 /* Returns the parsed JSON, { error } for a rejected request (4xx), or null when the server is unreachable or failing (network error, 5xx). */
 async function call(path, opt) {
   try {
-    const r = await fetch(B + path, { headers: { 'Content-Type': 'application/json' }, ...opt });
+    const tok = getToken();
+    const r = await fetch(B + path, { ...opt, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) } });
+    if (r.status === 401 && !path.startsWith('/api/auth')) { setToken(''); location.reload(); return null; }
     if (r.status >= 500) return null;
     const j = await r.json().catch(() => ({}));
     return r.ok ? j : { error: j.error || 'Request failed (' + r.status + ').' };
@@ -43,6 +46,8 @@ function analyze(p) {
 
 export const api = {
   health: () => call('/api/health'),
+  login: b => post('/api/auth/login', b),
+  register: b => post('/api/auth/register', b),
   analyze,
   dataset: d => post('/api/datasets', d),
   logs: () => call('/api/audit?sessionId=' + SESSION),

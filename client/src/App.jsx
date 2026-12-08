@@ -10,6 +10,7 @@ import Analytics from './views/Analytics.jsx';
 import Audit from './views/Audit.jsx';
 import Settings from './views/Settings.jsx';
 import { card, btn, field } from './ui.js';
+import { setToken } from './auth.js';
 
 const NAV = [
   { name: 'Dashboard', icon: '⌂' },

@@ -661,6 +661,12 @@ export default function App() {
           <div className="mt-1 text-xs text-slate-400">
             Privacy mode: {settings.privacyMode}
           </div>
+          <button
+            className="mt-3 text-xs text-slate-300 underline"
+            onClick={() => idb.put('dataset', null).finally(() => { setToken(''); location.reload(); })}
+          >
+            Log out
+          </button>
         </div>
       </aside>
 

@@ -169,13 +169,12 @@ privacylens/
 
 ## Known limitations
 
-- **No user accounts.** Settings use a shared demo user, so this is a single-user demo.
+
 - **Rule-based scanner.** Classification uses column names and value patterns, so unusual names can be misjudged. Use the dropdown to correct them.
 - **Aggregates are not a guarantee of anonymity.** Small-group merging reduces, but does not eliminate, re-identification risk.
 - **Minimum and maximum stay local** by design.
 - **Not built:** natural-language queries and encrypted local storage (Web Crypto).
-- **No automated test suite** yet. The privacy rules were checked manually and with ad hoc scripts.
-- **No rate limiting** on the API.
+
 
 ## Dataset and credits
 
